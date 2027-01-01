@@ -28,6 +28,7 @@ import { useTranslation } from 'react-i18next';
 
 import MarkdownContext from '@/new-components/common/MarkdownContext';
 import type { ITaskflowAgentStep, ITaskflowArtifact } from '@/types/taskflow';
+import { formatFileSize } from '@/utils/format-file-size';
 import { stripFlowNarration } from '@/utils/taskflow';
 
 import QueryArtifactBlock from './QueryArtifactBlock';
@@ -73,9 +74,7 @@ function fmtElapsed(ms: number): string {
 
 function fmtSize(bytes?: number): string {
   if (bytes == null) return '';
-  if (bytes < 1024) return `${bytes}B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)}KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)}MB`;
+  return formatFileSize(bytes, 1, '');
 }
 
 function isEmptyDetail(d?: string): boolean {

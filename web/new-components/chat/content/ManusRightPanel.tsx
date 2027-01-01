@@ -18,6 +18,7 @@ import {
   printRenderedReport,
 } from '@/new-components/report/report-print';
 import type { SubAgentState, SubAgentStep } from '@/types/subagent';
+import { formatFileSize } from '@/utils/format-file-size';
 import type { AgentCitation } from '@/utils/react-agent-final';
 import {
   ApartmentOutlined,
@@ -413,9 +414,7 @@ const formatArtifactDate = (timestamp: number): string => {
 const formatPanelFileSize = (bytes?: number): string => {
   if (!Number.isFinite(bytes ?? NaN)) return '';
   const value = bytes ?? 0;
-  if (value < 1024) return `${value} B`;
-  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
-  return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+  return formatFileSize(value);
 };
 
 const getInputFileIcon = (file: SessionFileSnapshot) => {
@@ -494,13 +493,7 @@ const FileListItem: React.FC<{ artifact: ArtifactItem; onClick?: () => void }> =
           {artifact.size != null && (
             <>
               <span className='text-gray-300 dark:text-gray-600'>·</span>
-              <span>
-                {artifact.size < 1024
-                  ? artifact.size + ' B'
-                  : artifact.size < 1024 * 1024
-                    ? (artifact.size / 1024).toFixed(1) + ' KB'
-                    : (artifact.size / (1024 * 1024)).toFixed(1) + ' MB'}
-              </span>
+              <span>{formatFileSize(artifact.size)}</span>
             </>
           )}
         </div>

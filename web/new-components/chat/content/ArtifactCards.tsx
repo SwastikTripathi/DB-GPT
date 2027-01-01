@@ -13,6 +13,7 @@
  */
 import { isFinancialReportReference } from '@/new-components/financial-analysis/agent-artifact';
 import { financialText } from '@/new-components/financial-analysis/i18n';
+import { formatFileSize } from '@/utils/format-file-size';
 import {
   CheckOutlined,
   CodeOutlined,
@@ -136,9 +137,7 @@ function extOf(name: string): string {
 
 function formatSize(size?: number): string {
   if (size == null) return '';
-  if (size < 1024) return `${size} B`;
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-  return `${(size / 1024 / 1024).toFixed(1)} MB`;
+  return formatFileSize(size);
 }
 
 function fileExtIcon(name: string) {

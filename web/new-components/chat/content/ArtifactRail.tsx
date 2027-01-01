@@ -30,6 +30,7 @@ import { useTranslation } from 'react-i18next';
 import MarkdownContext from '@/new-components/common/MarkdownContext';
 import DashboardArtifactPreview from '@/new-components/dashboard/DashboardArtifactPreview';
 import { isFinancialReportReference } from '@/new-components/financial-analysis/agent-artifact';
+import { formatFileSize } from '@/utils/format-file-size';
 
 import { downloadArtifact } from './ArtifactCards';
 import { resolveHtmlImageUrls, resolveImageUrl } from './image-url';
@@ -65,9 +66,7 @@ const CODE_EXTS = new Set(['py', 'js', 'ts', 'tsx', 'jsx', 'sql', 'sh', 'json', 
 
 function formatSize(size?: number): string {
   if (size == null) return '';
-  if (size < 1024) return `${size} B`;
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-  return `${(size / 1024 / 1024).toFixed(1)} MB`;
+  return formatFileSize(size);
 }
 
 function extOf(name: string): string {

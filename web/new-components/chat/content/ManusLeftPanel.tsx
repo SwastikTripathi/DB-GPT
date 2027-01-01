@@ -8,6 +8,7 @@ import type { FinancialCitation } from '@/new-components/financial-analysis/repo
 import type { SuiteMessageReference } from '@/types/suite';
 import type { ITaskflowArtifact } from '@/types/taskflow';
 import { dashboardUserDisplayText } from '@/utils/dashboard-user-message';
+import { formatFileSize } from '@/utils/format-file-size';
 import type { QuerySource, SemanticReadGap, SemanticSource } from '@/utils/semantic-provenance';
 import { extractFlowArtifacts, parseTaskflowStream, stripFlowNarration, stripVisBlocks } from '@/utils/taskflow';
 import { envelopeReadableText } from '@/utils/tool-envelope';
@@ -317,12 +318,6 @@ const getIconBgClass = (type: StepType): string => {
   return bgClasses[type] || 'bg-gray-50 dark:bg-gray-800';
 };
 
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return bytes + ' B';
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
-  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-};
-
 const getFileIconElement = (fileName: string, mimeType?: string) => {
   const ext = fileName.toLowerCase().split('.').pop() || '';
   if (
@@ -426,7 +421,7 @@ const ArtifactCard: React.FC<{
           {artifact.size != null && (
             <>
               <span className='text-gray-300 dark:text-gray-600'>·</span>
-              <span>{formatFileSize(artifact.size)}</span>
+              <span>{formatFileSize(artifact.size, 2)}</span>
             </>
           )}
         </div>
